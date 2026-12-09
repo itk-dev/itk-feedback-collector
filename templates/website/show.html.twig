@@ -15,10 +15,15 @@
     <details class="bg-paper rounded-3 shadow-2 mb-6">
         <summary class="px-4 py-3 cursor-pointer font-medium text-sm text-slate-700 select-none">{{ 'Website details & embed script'|trans }}</summary>
         <div class="border-t border-slate-200">
+            {% set collector_url = url('app_index') %}
             <table class="w-full text-sm">
                 <tr class="border-b border-slate-200">
                     <th class="px-4 py-3 text-left text-slate-700 font-medium bg-slate-50 w-32">{{ 'URL'|trans }}</th>
                     <td class="px-4 py-3"><a href="{{ website.url }}" target="_blank" rel="noopener noreferrer">{{ website.url }}</a></td>
+                </tr>
+                <tr class="border-b border-slate-200">
+                    <th class="px-4 py-3 text-left text-slate-700 font-medium bg-slate-50">{{ 'Feedback collector URL'|trans }}</th>
+                    <td class="px-4 py-3"><code class="font-mono text-xs bg-slate-100 px-2 py-1 rounded-1">{{ collector_url }}</code></td>
                 </tr>
                 <tr class="border-b border-slate-200">
                     <th class="px-4 py-3 text-left text-slate-700 font-medium bg-slate-50">{{ 'API Key'|trans }}</th>
@@ -33,6 +38,20 @@
                     <td class="px-4 py-3">
                         <pre class="bg-ink text-slate-300 rounded-2 p-4 overflow-x-auto text-xs font-mono"><code>&lt;script src="{{ apiEndpoint|replace({'/api/feedback': ''}) }}/build/widget/widget.js"
         data-api-key="{{ website.apiKey }}"&gt;&lt;/script&gt;</code></pre>
+                    </td>
+                </tr>
+                <tr>
+                    <th class="px-4 py-3 text-left text-slate-700 font-medium bg-slate-50 align-top">
+                        {{ 'Configuration for <a href="%url%">ITK Feedback Client</a>'|trans({
+                             '%url%': 'https://github.com/itk-dev/itk-feedback-client#configuration',
+                            })|raw }}</th>
+                    <td class="px-4 py-3">
+                        {% set configuration = [
+'ITK_FEEDBACK_CLIENT_URL=%collector_url%',
+'ITK_FEEDBACK_CLIENT_API_KEY=%api_key%',
+]|join('\n')
+|replace({'%collector_url%': collector_url, '%api_key%': website.apiKey}) %}
+                        <pre class="bg-ink text-slate-300 rounded-2 p-4 overflow-x-auto text-xs font-mono"><code>{{ configuration }}</code></pre>
                     </td>
                 </tr>
             </table>

@@ -11,9 +11,11 @@
 
 # Website show
 "URL": "URL"
+"Feedback collector URL": "Feedbackopsamlerurl"
 "API Key": "API-nøgle"
 "Created": "Oprettet"
 "Website details & embed script": "Websitedetaljer & indlejringsscript"
+'Configuration for <a href="%url%">ITK Feedback Client</a>': 'Konfiguration til <a href="%url%">ITK Feedback Client</a>'
 "Embed Script": "Indlejringsscript"
 "Add this snippet to the website's HTML to enable the feedback widget": "Tilføj dette kodestykke til websitets HTML for at aktivere feedback-widgetten"
 "Feedback": "Feedback"
