@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- [PR-10](https://github.com/itk-dev/itk-feedback-collector/pull/10)
+  Showed more client configuration
 - [PR-9](https://github.com/itk-dev/itk-feedback-collector/pull/9)
   Let Symfony know it's running behind a reverse proxy
 
