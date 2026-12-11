@@ -1,4 +1,9 @@
 services:
+  nginx:
+    environment:
+      # We're expecting some huge images
+      NGINX_MAX_BODY_SIZE: 100M
+
   node:
     image: node:22
     profiles:

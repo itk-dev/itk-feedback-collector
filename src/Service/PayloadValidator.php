@@ -7,8 +7,9 @@ namespace App\Service;
  */
 class PayloadValidator
 {
-    private const MAX_PAYLOAD_SIZE = 5 * 1024 * 1024; // 5 MB
-    private const MAX_DATA_SIZE = 2 * 1024 * 1024; // 2 MB
+    // Why do we do this with hardcoded constants? These should match the nginx/PHP settings.
+    private const MAX_PAYLOAD_SIZE = 500 * 1024 * 1024; // 5 MB
+    private const MAX_DATA_SIZE = 200 * 1024 * 1024; // 2 MB
 
     /**
      * Check whether the request body exceeds the maximum allowed size.
